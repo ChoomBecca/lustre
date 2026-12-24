@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Flashcards for learning minerals by picture, name and formula.">
+  <title>Lustre</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c6b50'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="repo" id="repo" target="_blank" rel="noopener" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 7.5v9M18 10.5c0 4-6 3-11.300 6.200"/></svg>
+      <span data-text="repo">GitHub repo</span>
+    </a>
+    <input class="search" id="search" type="search" data-label="search" autocomplete="off">
+    <div class="tools">
+    <div class="switch languages" id="languages" role="group" data-label="language"></div>
+    <nav class="switch" data-label="view">
+      <a href="#/learn" data-label="learn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="13" height="15" rx="2.5"/><path d="M4.500 7.500A2.500 2.500 0 0 0 3 9.800V18.500A2.500 2.500 0 0 0 5.500 21h8a2.500 2.500 0 0 0 2.300-1.500"/></svg>
+      </a>
+      <a href="#/list" data-label="list">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+      </a>
+      <a href="#/elements" data-label="elements">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.2"/><ellipse cx="12" cy="12" rx="10" ry="4.200" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.200" transform="rotate(-45 12 12)"/></svg>
+      </a>
+    </nav>
+    </div>
+  </header>
+
+  <main id="learn" class="view" hidden></main>
+  <main id="study" class="view" hidden></main>
+  <main id="list" class="view" hidden></main>
+  <main id="elements" class="view" hidden></main>
+  <p id="error" class="error" hidden></p>
+  <noscript><p class="error">This page needs JavaScript.</p></noscript>
+</body>
+</html>
