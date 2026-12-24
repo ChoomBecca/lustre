@@ -147,10 +147,13 @@ export function createElements(root, elements, showMinerals) {
       popup = { node, tile: next };
     }
     if (previous && !next) previous.button.focus({ preventScroll: true });
-    sheet.style.setProperty('--color', element?.category.color ?? '');
-    sheet.replaceChildren(...(element && phone.matches ? [details(element)] : []));
+    sheet.inert = !element;
+    if (element && phone.matches) {
+      sheet.style.setProperty('--color', element.category.color);
+      sheet.replaceChildren(details(element));
+    } else if (!phone.matches) sheet.replaceChildren(); // on the phone the content stays while the sheet slides out
     update();
-    if (next && phone.matches) next.node.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' });
+    if (next && phone.matches) next.node.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
   }
 
   function build() {
