@@ -31,7 +31,7 @@ export const ELEMENT_CATEGORIES = [
   { name: 'Alkali metals', name_de: 'Alkalimetalle', color: '#7c2436' },
   { name: 'Alkaline earth metals', name_de: 'Erdalkalimetalle', color: '#a84c20' },
   { name: 'Transition metals', name_de: 'Übergangsmetalle', color: '#5a4990' },
-  { name: 'Post-transition metals', name_de: 'Hauptgruppenmetalle', color: '#4a687c' },
+  { name: 'Post-transition metals', name_de: 'Metalle des p-Blocks', color: '#4a687c' },
   { name: 'Metalloids', name_de: 'Halbmetalle', color: '#86680f' },
   { name: 'Nonmetals', name_de: 'Nichtmetalle', color: '#1c6b50' },
   { name: 'Halogens', name_de: 'Halogene', color: '#17707a' },
