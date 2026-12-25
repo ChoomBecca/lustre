@@ -2,10 +2,10 @@
 export const REPO_URL = '';
 
 export const DECKS = [
-  { name: 'Beginner', name_de: 'Einsteiger', note: 'Rock-forming minerals', note_de: 'Gesteinsbildende Minerale', color: '#7c2436' },
-  { name: 'Intermediate', name_de: 'Mittelstufe', note: 'Ores, salts and metamorphic minerals', note_de: 'Erze, Salze und metamorphe Minerale', color: '#5a4990' },
-  { name: 'Advanced', name_de: 'Fortgeschritten', note: 'Garnets and common accessories', note_de: 'Granate und häufige Akzessorien', color: '#1c6b50' },
-  { name: 'Expert', name_de: 'Experte', note: 'Rare species and look-alikes', note_de: 'Seltene Arten und Doppelgänger', color: '#a84c20' },
+  { name: 'Beginner', name_de: 'Einsteiger', note: 'The key rock-forming minerals', note_de: 'Die wichtigsten Gesteinsbildner', color: '#7c2436' },
+  { name: 'Intermediate', name_de: 'Mittelstufe', note: 'Garnets, amphiboles, pyroxenes and relatives', note_de: 'Granate, Amphibole, Pyroxene und Verwandte', color: '#5a4990' },
+  { name: 'Advanced', name_de: 'Fortgeschritten', note: 'Native elements, ores and gems', note_de: 'Elemente, Erze und Schmucksteine', color: '#1c6b50' },
+  { name: 'Expert', name_de: 'Experte', note: 'Clay minerals, rare species and high-pressure forms', note_de: 'Tonminerale, seltene Arten und Hochdruckformen', color: '#a84c20' },
 ];
 
 export const CLASSES = [

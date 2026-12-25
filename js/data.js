@@ -53,13 +53,14 @@ async function loadCsv(path) {
 const symbolsIn = formula => new Set(formula.match(/[A-Z][a-z]?/g));
 
 export async function loadData() {
-  const [mineralRows, elements] = await Promise.all([loadCsv('data/minerals.csv'), loadCsv('data/elements.csv')]);
+  const [mineralRows, elements, properties] = await Promise.all(['minerals', 'elements', 'properties'].map(name => loadCsv(`data/${name}.csv`)));
   const minerals = mineralRows.filter(m => m.id && m.name);
   for (const m of minerals) {
     if (!/^#[0-9a-f]{6}$/i.test(m.color)) m.color = '#4a4a4a';
     m.textColor = textColor(m.color);
     m.twins = minerals.filter(other => other !== m && other.formula === m.formula);
     m.symbols = symbolsIn(m.formula);
+    m.properties = properties.find(p => p.id === m.id);
   }
   for (const e of elements) {
     e.number = Number(e.number);

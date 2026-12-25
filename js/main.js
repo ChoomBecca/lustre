@@ -1,13 +1,14 @@
 import { REPO_URL } from './config.js';
 import { loadData } from './data.js';
 import { createElements } from './elements.js';
+import { createIdentify } from './identify.js';
 import { LANGUAGES, language, setLanguage, t } from './i18n.js';
 import { createLearn } from './learn.js';
 import { createList } from './list.js';
 import { createStudy } from './study.js';
 
 const $ = id => document.getElementById(id);
-const views = ['learn', 'study', 'list', 'elements'];
+const views = ['learn', 'study', 'list', 'elements', 'identify'];
 
 function repoUrl() {
   if (REPO_URL) return REPO_URL;
@@ -43,6 +44,8 @@ async function start() {
     location.hash = '/list';
   });
 
+  const identify = createIdentify($('identify'), minerals);
+
   function filter() {
     list.filter(input.value);
     table.filter(input.value);
@@ -57,7 +60,7 @@ async function start() {
       setLanguage(code);
       markLanguage();
       translatePage();
-      for (const view of [learn, list, table]) view.translate();
+      for (const view of [learn, list, table, identify]) view.translate();
       show();
     });
     return button;

@@ -21,8 +21,8 @@ export function icon(path) {
 
 export function formula(text) {
   const node = el('span', { class: 'formula' });
-  for (const part of text.split(/(?<=[A-Za-z)\]])(\d+)/)) {
-    if (part) node.append(/^\d+$/.test(part) ? el('sub', {}, part) : part);
+  for (const part of text.split(/(?<=[A-Za-z)\]])(\d+(?:\.\d+)?)/)) {
+    if (part) node.append(/^[\d.]+$/.test(part) ? el('sub', {}, part) : part);
   }
   return node;
 }

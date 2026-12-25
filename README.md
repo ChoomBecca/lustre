@@ -11,6 +11,12 @@ A small mineral database with flashcards and a periodic table.
   <img src="docs/4.png" width="49%" alt="Flashcard with answer">
 </p>
 
-Run it locally with `python3 tools/serve.py` and open http://localhost:8080.
+## Tools
+
+| Command | What it does |
+| --- | --- |
+| `python3 tools/serve.py` | Local preview at http://localhost:8080 |
+| `python3 tools/photos.py` | Fetches missing photos from Wikimedia Commons, with author and license |
+| `python3 tools/hires.py beryl` | Collects previews of other photos for a mineral in `_new/` |
 
 Photos are from Wikimedia Commons. Author, license and changes are listed in [`data/minerals.csv`](data/minerals.csv).

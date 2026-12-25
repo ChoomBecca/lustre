@@ -35,8 +35,40 @@ MORE = {
     'apatite': (['Fluorapatite', 'Apatite-(CaF)', 'Apatite crystals'], r'crystal|cristal|durango|cerro|panasqueira'),
     'hematite': (['Specularite', 'Kidney ore', 'Botryoidal hematite', 'Hematite crystals'], r'kidney|botry|specular|glaskopf|elba|oligiste|mamel'),
     'goethite': (['Botryoidal goethite', 'Goethite crystals'], r'botry|glaskopf|mamel|stalact|iris|crystal'),
+    'copper': (['Native copper', 'Copper crystals', 'Copper minerals'], r'native|natif|crystal|keweenaw|michigan'),
+    'silver': (['Native silver', 'Silver crystals'], r'native|natif|crystal|wire|kongsberg|freiberg|imiter'),
+    'gold': (['Native gold', 'Gold nuggets', 'Gold crystals'], r'native|natif|nugget|pepite|crystal|quartz'),
+    'platinum': (['Native platinum', 'Platinum nuggets', 'Platinum minerals', 'Isoferroplatinum', 'Tetraferroplatinum'], r'native|natif|nugget|pepite|crystal|konder|ferroplatin'),
+    'plagioclase': (['Plagioclase', 'Labradorite', 'Oligoclase', 'Andesine', 'Labradorite (mineral)'], r'labrador|oligoclas|andesin|twin'),
+    'sanidine': (['Sanidine'], r'sanidin'),
+    'hauyne': (['Haüyne', 'Hauyne', 'Haüynite'], r'ha[uü]yn|mendig|eifel|laach'),
+    'augite': (['Augite', 'Augite crystals'], r'augit'),
+    'omphacite': (['Omphacite', 'Eclogite'], r'omphac|eclogit|eklogit'),
+    'actinolite': (['Actinolite'], r'actinolit'),
+    'tremolite': (['Tremolite'], r'tremolit'),
+    'glaucophane': (['Glaucophane', 'Blueschist'], r'glaucophan'),
+    'arfvedsonite': (['Arfvedsonite'], r'arfvedson'),
+    'anthophyllite': (['Anthophyllite'], r'anthophyll'),
+    'talc': (['Talc', 'Soapstone'], r'talc|steatit'),
+    'topaz': (['Topaz', 'Topaz crystals', 'Imperial topaz'], r'crystal|cristal|topaze'),
+    'kaolinite': (['Kaolinite', 'Kaolin'], r'kaolin'),
+    'montmorillonite': (['Montmorillonite', 'Bentonite'], r'montmor|benton'),
+    'zoisite': (['Zoisite', 'Thulite', 'Tanzanite'], r'zoisit|tanzanit|thulit'),
+    'cordierite': (['Cordierite', 'Iolite'], r'cordierit|iolit'),
+    'tourmaline': (['Schorl', 'Tourmaline', 'Black tourmaline'], r'schorl|noire'),
+    'titanite': (['Titanite', 'Sphene'], r'titanit|sph[eè]ne'),
+    'carnallite': (['Carnallite'], r'carnallit'),
+    'jadeite': (['Jadeite', 'Jadeite (mineral)'], r'jadeit|jade[iï]te'),
+    'bastnasite': (['Bastnäsite', 'Bastnäsite-(Ce)', 'Bastnasite', 'Bastnasite-(Ce)'], r'crystal|cristal|zagi|bastna'),
+    'cristobalite': (['Cristobalite', 'Snowflake obsidian'], r'cristobalit'),
+    'coesite': (['Coesite'], r'coesit'),
+    'stishovite': (['Stishovite'], r'stishovit'),
+    'vaterite': (['Vaterite'], r'vaterit'),
+    'fluorapatite': (['Fluorapatite', 'Apatite-(CaF)'], r'fluorapatit|apatite-\(caf'),
 }
-UNWANTED = re.compile(photos.UNWANTED.pattern.replace(r'museum|\bcoll\b|exhibit|display|', '').replace('sample|', '').replace('pegmatit|', ''), re.I)
+# Hardly photographed: take smaller pictures as well.
+RARE = {'vaterite', 'cristobalite', 'coesite', 'stishovite', 'bastnasite', 'platinum', 'hauyne', 'omphacite', 'glaucophane', 'arfvedsonite', 'anthophyllite', 'montmorillonite', 'carnallite', 'kaolinite', 'jadeite', 'sanidine'}
+UNWANTED = re.compile(photos.UNWANTED.pattern.replace(r'museum|\bcoll\b|exhibit|display|', '').replace('sample|', '').replace('pegmatit|', '') + r'|\bford\b|f-?150|\bcar\b|\bbars?\b|catalyst', re.I)
 
 
 def category(name, contact=None):
@@ -76,7 +108,8 @@ def find(row):
         author = photos.fold(hit['photo_credit'])
         return (min(size, 4000) / 1000 + 2 * has_term(hit['title']) + 3 * bool(typical.search(photos.fold(hit['title']))) + 2 * ('descouens' in author) + ('gery' in author)
                 - 2 * len(set(photos.OTHER_MINERAL.findall(photos.fold(hit['title']))) - set(terms)))
-    hits = [hit for hit in hits if max(hit['width'], hit['height']) >= 1600 and min(hit['width'], hit['height']) >= 1000]
+    long, short = (700, 450) if row['id'] in RARE else (1600, 1000)
+    hits = [hit for hit in hits if max(hit['width'], hit['height']) >= long and min(hit['width'], hit['height']) >= short]
     best, count = [], {}
     for hit in sorted(hits, key=points, reverse=True):
         count[hit['photo_credit']] = count.get(hit['photo_credit'], 0) + 1
