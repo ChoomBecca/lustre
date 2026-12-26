@@ -49,7 +49,7 @@ function createMinerals(minerals) {
       return { button, option };
     });
     const title = el('button', { class: 'test-title', type: 'button', onclick: () => { openTest = openTest === test.key ? null : test.key; update(); } }, el('span', {}, pick(test)), value);
-    const block = el('section', { class: 'test', style: { '--color': test.color } }, title,
+    const block = el('section', { class: 'test' }, title,
       el('div', { class: 'test-body' }, el('p', {}, pick(test, 'hint')), el('div', { class: 'chips' }, ...chips.map(chip => chip.button))));
     return { test, block, title, value, chips };
   }

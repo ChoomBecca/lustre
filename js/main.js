@@ -37,7 +37,7 @@ async function start() {
 
   const study = createStudy($('study'), () => { location.hash = '/learn'; });
   const learn = createLearn($('learn'), decks, (deck, settings) => { study.start(deck, settings); location.hash = '/study'; });
-  const list = createList($('list'), minerals, classes, () => { input.value = ''; filter(); });
+  const list = createList($('list'), minerals, classes, () => { input.value = ''; filter(); }, linkMineral);
   const table = createElements($('elements'), elements, symbol => {
     input.value = symbol;
     filter();
@@ -45,6 +45,11 @@ async function start() {
   });
 
   const identify = createIdentify($('identify'), minerals);
+
+  /** Keeps the address on the open mineral, so that it can be shared: #/list/quartz */
+  function linkMineral(id) {
+    if (/^#\/list(\/|$)/.test(location.hash)) history.replaceState(null, '', id ? `#/list/${id}` : '#/list');
+  }
 
   function filter() {
     list.filter(input.value);
@@ -70,7 +75,7 @@ async function start() {
   $('languages').append(...buttons);
 
   function show() {
-    let view = location.hash.slice(2);
+    let [view, id] = location.hash.slice(2).split('/');
     if (!views.includes(view) || (view === 'study' && !study.ready())) view = 'learn';
     for (const id of views) $(id).hidden = id !== view;
     document.body.dataset.view = view;
@@ -80,12 +85,16 @@ async function start() {
     }
     if (view !== 'list' && view !== 'elements' && input.value && document.activeElement !== input) { input.value = ''; filter(); }
     input.placeholder = t(view === 'elements' ? 'searchElements' : 'searchHint');
+    if (view === 'list') {
+      if (id) list.show(id);
+      linkMineral(list.openId());
+    }
     if (view === 'study') study.focus();
   }
 
   input.addEventListener('input', () => {
     filter();
-    if (input.value.trim() && !['#/list', '#/elements'].includes(location.hash)) location.hash = '/list';
+    if (input.value.trim() && !['list', 'elements'].includes(document.body.dataset.view)) location.hash = '/list';
   });
   input.addEventListener('keydown', event => {
     if (event.key === 'Enter' && document.body.dataset.view === 'elements') table.openMatch();

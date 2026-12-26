@@ -2,24 +2,24 @@
 const option = (key, name, name_de, extra = {}) => ({ key, name, name_de, ...extra });
 
 export const TESTS = [
-  { key: 'lustre', name: 'Lustre', name_de: 'Glanz', color: '#86680f', hint: 'Turn a fresh surface in the light.', hint_de: 'Frische Fläche im Licht drehen.', options: [
+  { key: 'lustre', name: 'Lustre', name_de: 'Glanz', hint: 'Turn a fresh surface in the light.', hint_de: 'Frische Fläche im Licht drehen.', options: [
     option('metallic', 'Metallic', 'Metallglanz'), option('adamantine', 'Adamantine', 'Diamantglanz'), option('glassy', 'Glassy', 'Glasglanz'),
     option('pearly', 'Pearly', 'Perlmuttglanz'), option('silky', 'Silky', 'Seidenglanz'), option('greasy', 'Greasy', 'Fettglanz'), option('dull', 'Dull', 'Matt')] },
-  { key: 'streak', name: 'Streak', name_de: 'Strich', color: '#7a3527', hint: 'Rub it on unglazed porcelain. Colourless counts as white.', hint_de: 'Auf unglasiertem Porzellan reiben. Farblos zählt als weiß.', options: [
+  { key: 'streak', name: 'Streak', name_de: 'Strich', hint: 'Rub it on unglazed porcelain. Colourless counts as white.', hint_de: 'Auf unglasiertem Porzellan reiben. Farblos zählt als weiß.', options: [
     option('white', 'White', 'Weiß', { swatch: '#f0eee8' }), option('grey', 'Grey', 'Grau', { swatch: '#8c8f94' }), option('black', 'Black', 'Schwarz', { swatch: '#17181a' }),
     option('brown', 'Brown', 'Braun', { swatch: '#7b4a26' }), option('red', 'Red', 'Rot', { swatch: '#a83226' }), option('orange', 'Orange', 'Orange', { swatch: '#e0832a' }),
     option('yellow', 'Yellow', 'Gelb', { swatch: '#dcb83c' }), option('green', 'Green', 'Grün', { swatch: '#4f9a63' }), option('blue', 'Blue', 'Blau', { swatch: '#4678c0' })] },
-  { key: 'hardness', name: 'Hardness', name_de: 'Ritzhärte', color: '#4a687c', hint: 'The softest tool that scratches it. Nail 2.5, copper coin 3.5, knife 5.5.', hint_de: 'Das weichste Werkzeug, das es ritzt. Nagel 2,5, Kupfermünze 3,5, Messer 5,5.', options: [
+  { key: 'hardness', name: 'Hardness', name_de: 'Ritzhärte', hint: 'The softest tool that scratches it. Nail 2.5, copper coin 3.5, knife 5.5.', hint_de: 'Das weichste Werkzeug, das es ritzt. Nagel 2,5, Kupfermünze 3,5, Messer 5,5.', options: [
     option('nail', 'Fingernail', 'Fingernagel', { range: [0, 2.5] }), option('copper', 'Copper coin', 'Kupfermünze', { range: [2.5, 3.5] }),
     option('knife', 'Knife', 'Messer', { range: [3.5, 5.5] }), option('glass', 'None, scratches glass', 'Nichts, ritzt Glas', { range: [5.5, 7] }), option('hard', 'Scratches even quartz', 'Ritzt sogar Quarz', { range: [7.01, 10] })] },
-  { key: 'cleavage', name: 'Cleavage', name_de: 'Spaltbarkeit', color: '#1c6b50', hint: 'Count the flat, shiny break directions and look at their angle.', hint_de: 'Glatte, glänzende Bruchrichtungen zählen und den Winkel ansehen.', options: [
+  { key: 'cleavage', name: 'Cleavage', name_de: 'Spaltbarkeit', hint: 'Count the flat, shiny break directions and look at their angle.', hint_de: 'Glatte, glänzende Bruchrichtungen zählen und den Winkel ansehen.', options: [
     option('none', 'None', 'Keine'), option('one', '1 direction', '1 Richtung'), option('two90', '2, about 90°', '2, etwa 90°'), option('two120', '2, about 60° and 120°', '2, etwa 60° und 120°'),
     option('cube', '3 at 90°, cubes', '3 mit 90°, Würfel'), option('three', '3, not all 90°', '3, nicht alle 90°'), option('many', '4 or more', '4 oder mehr')] },
-  { key: 'colors', name: 'Colour', name_de: 'Farbe', color: '#5a4990', hint: 'The weakest clue. Many minerals come in several colours.', hint_de: 'Das schwächste Merkmal. Viele Minerale haben mehrere Farben.', options: [
+  { key: 'colors', name: 'Colour', name_de: 'Farbe', hint: 'The weakest clue. Many minerals come in several colours.', hint_de: 'Das schwächste Merkmal. Viele Minerale haben mehrere Farben.', options: [
     option('colorless', 'Colourless', 'Farblos', { swatch: 'clear' }), option('white', 'White', 'Weiß', { swatch: '#f0eee8' }), option('grey', 'Grey', 'Grau', { swatch: '#8c8f94' }), option('black', 'Black', 'Schwarz', { swatch: '#17181a' }),
     option('brown', 'Brown', 'Braun', { swatch: '#7b4a26' }), option('red', 'Red, pink', 'Rot, rosa', { swatch: '#b8404a' }), option('orange', 'Orange', 'Orange', { swatch: '#e0832a' }), option('yellow', 'Yellow, golden', 'Gelb, golden', { swatch: '#dcb83c' }),
     option('green', 'Green', 'Grün', { swatch: '#4f9a63' }), option('blue', 'Blue', 'Blau', { swatch: '#4678c0' }), option('violet', 'Violet', 'Violett', { swatch: '#8a62b8' })] },
-  { key: 'special', name: 'Special tests', name_de: 'Besonderes', color: '#7c2436', several: true, hint: 'Several can apply at once. Never lick an unknown mineral.', hint_de: 'Hier geht mehreres gleichzeitig. Unbekannte Minerale nie ablecken.', options: [
+  { key: 'special', name: 'Special tests', name_de: 'Besonderes', several: true, hint: 'Several can apply at once. Never lick an unknown mineral.', hint_de: 'Hier geht mehreres gleichzeitig. Unbekannte Minerale nie ablecken.', options: [
     option('acid', 'Fizzes with dilute acid', 'Braust mit verd. Salzsäure', { also: ['acidpowder'] }), option('magnetic', 'Magnetic', 'Magnetisch', { also: ['weakmagnetic'] }), option('salty', 'Tastes salty', 'Schmeckt salzig'),
     option('heavy', 'Feels heavy, over 4 g/cm³', 'Auffällig schwer, über 4 g/cm³'), option('sheets', 'Splits into thin sheets', 'Spaltet in dünne Blättchen'), option('conchoidal', 'Conchoidal fracture', 'Muscheliger Bruch'),
     option('marks', 'Marks paper', 'Färbt auf Papier ab'), option('malleable', 'Bends, can be hammered flat', 'Verformbar statt spröde')] },
