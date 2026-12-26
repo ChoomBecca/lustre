@@ -1,6 +1,6 @@
 # Lustre
 
-A small mineral database with flashcards and a periodic table.
+A small mineral database: 96 minerals with flashcards, a searchable list, a periodic table and a tool to identify unknown samples.
 
 **https://choombecca.github.io/lustre/**
 
@@ -8,8 +8,10 @@ A small mineral database with flashcards and a periodic table.
   <img src="docs/1.png" width="49%" alt="Flashcard decks">
   <img src="docs/2.png" width="49%" alt="Mineral list">
   <img src="docs/3.png" width="49%" alt="Periodic table">
-  <img src="docs/4.png" width="49%" alt="Flashcard with answer">
+  <img src="docs/4.png" width="49%" alt="Mineral identification">
 </p>
+
+Every mineral has its own link, e.g. [`#/list/quartz`](https://choombecca.github.io/lustre/#/list/quartz).
 
 ## Tools
 
